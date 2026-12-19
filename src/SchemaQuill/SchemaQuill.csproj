@@ -4,12 +4,23 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>SchemaQuill</PackageId>
+    <VersionPrefix>0.1.0</VersionPrefix>
     <Authors>Kristian Hennings</Authors>
-    <Description>Generate XML and JSON schemas and human-readable references from annotated C# models. Validate documents and trace errors to their source.</Description>
+    <Copyright>Copyright (c) 2026 Kristian Hennings</Copyright>
+    <Description>Generate XSD, JSON Schema and reference documentation from annotated C# models on .NET 10. Validate XML and JSON and trace errors to their source. Early release with APIs and generated formats subject to change before 1.0.</Description>
+    <PackageTags>xml;xsd;json;json-schema;schema-generation;validation;serialization;documentation;markdown;hugo;html;latex</PackageTags>
+    <PackageReleaseNotes>First public release for .NET 10. Generate XML and JSON schemas, validate and locate input, and produce Markdown, Hugo, HTML and LaTeX references with validated examples. Public APIs and generated output may change before 1.0.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/krhe/SchemaQuill</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/krhe/SchemaQuill</PackageProjectUrl>
+    <RepositoryUrl>$(PackageProjectUrl)</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>schemaquill.png</PackageIcon>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="JsonSchema.Net" Version="7.4.0" />
