@@ -1,0 +1,67 @@
+<xs:schema elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="person" type="Person" />
+  <xs:complexType name="Person">
+    <xs:annotation>
+      <xs:documentation>Contact details and mailing preferences for one person.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="age" nillable="true" type="xs:int">
+        <xs:annotation>
+          <xs:documentation>Age in completed years. Use an explicit null if the age is unknown.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="addresses" type="ArrayOfAddress">
+        <xs:annotation>
+          <xs:documentation>Mailing addresses in order of preference.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:documentation>Full name, in the person's preferred order.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="preferred-contact" type="ContactMethod" use="required">
+      <xs:annotation>
+        <xs:documentation>Preferred way to receive updates.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="address" type="Address" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Address">
+    <xs:annotation>
+      <xs:documentation>A postal destination.</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="street" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:documentation>Street name and building number.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="city" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:documentation>Town or city on the mailing label.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:simpleType name="ContactMethod">
+    <xs:annotation>
+      <xs:documentation>How the person wants to be contacted.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Email">
+        <xs:annotation>
+          <xs:documentation>Send a message to the registered email address.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Post">
+        <xs:annotation>
+          <xs:documentation>Send a letter to the first mailing address.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

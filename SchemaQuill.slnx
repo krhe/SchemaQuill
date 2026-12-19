@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/SchemaQuill/SchemaQuill.csproj" />
+  <Project Path="tests/SchemaQuill.Tests/SchemaQuill.Tests.csproj" />
+</Solution>

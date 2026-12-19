@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full name, in the person\u0027s preferred order."
+    },
+    "age": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Age in completed years. Use an explicit null if the age is unknown."
+    },
+    "contact": {
+      "type": "string",
+      "enum": [
+        "Email",
+        "Post"
+      ],
+      "oneOf": [
+        {
+          "const": "Email",
+          "description": "Send a message to the registered email address."
+        },
+        {
+          "const": "Post",
+          "description": "Send a letter to the first mailing address."
+        }
+      ],
+      "allOf": [
+        {
+          "description": "How the person wants to be contacted."
+        }
+      ],
+      "description": "Preferred way to receive updates."
+    },
+    "addresses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Address"
+      },
+      "description": "Mailing addresses in order of preference."
+    }
+  },
+  "required": [
+    "name",
+    "contact"
+  ],
+  "additionalProperties": false,
+  "description": "Contact details and mailing preferences for one person.",
+  "$defs": {
+    "Address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "Street name and building number."
+        },
+        "city": {
+          "type": "string",
+          "description": "Town or city on the mailing label."
+        }
+      },
+      "required": [
+        "street",
+        "city"
+      ],
+      "additionalProperties": false,
+      "description": "A postal destination."
+    }
+  }
+}

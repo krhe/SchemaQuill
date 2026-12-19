@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Person reference · SchemaQuill</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #183240; font: 16px/1.6 system-ui, sans-serif; background: #f7faf9 }
+    main { margin: auto; max-width: 72rem; padding: 3rem clamp(1rem, 4vw, 3rem) 6rem }
+    nav { display:flex; gap: 1.2rem; flex-wrap:wrap; padding: .8rem 0 }
+    header { border-bottom: 2px solid #197262 }
+    header span { font-size: .8rem; letter-spacing: .12em; font-weight: 700; color:#166756; text-transform: uppercase }
+    h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere }
+    h1 { font-size: 2.6rem; margin: .4rem 0 }
+    h2 { margin: 2.5rem 0 .75rem; scroll-margin: 1rem }
+    h2:target { color: #197262 }
+    a { color: #116454; text-underline-offset: .2em }
+    table { border-collapse: collapse; width: 100%; background: white; font-size: .91rem }
+    th, td { padding: .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #dde7e6 }
+    th { background: #e6f0ed; font-size: .8rem }
+    code { font: .9em/1.6 ui-monospace, Consolas, monospace; color: #85451f }
+    pre { padding: 1.2rem; border-radius: .4rem; overflow-x: auto; background:#152e3b }
+    pre code { color: #f0fff9 }
+    @media (max-width: 52rem) { table {display: block; overflow-x: auto} }
+  </style>
+</head>
+<body>
+<main>
+<header><span>SchemaQuill · Combined reference</span>
+<h1>Person reference</h1>
+<nav aria-label="Types"><a href="#person">Person</a>
+<a href="#contactmethod">ContactMethod</a>
+<a href="#address">Address</a></nav></header>
+<h2 id="person">Person</h2>
+<p><strong>XML root</strong> <code>person</code></p>
+<p>Contact details and mailing preferences for one person.</p>
+<p>A person may have several addresses. Keep the <strong>primary address first</strong>. When the contact method is <code>Post</code>, include a mailing address.</p>
+<p>In XML, use the <code>preferred-contact</code> attribute. The following fragment shows the address list.</p>
+<pre><code class="language-xml">&lt;addresses&gt;
+  &lt;address street=&quot;Birkevej 8&quot; city=&quot;Odense&quot; /&gt;
+&lt;/addresses&gt;
+</code></pre>
+<p>In JSON, use the <code>contact</code> property. A person without a mailing address can use an empty array.</p>
+<pre><code class="language-json">{ &quot;addresses&quot;: [] }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Use</th>
+<th>XML</th>
+<th>JSON</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>required</td>
+<td><code>@name</code></td>
+<td><code>name</code></td>
+<td>Full name, in the person's preferred order.</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td><code>Int32</code></td>
+<td>optional, nullable</td>
+<td><code>age</code></td>
+<td><code>age</code></td>
+<td>Age in completed years. Use an explicit null if the age is unknown.</td>
+</tr>
+<tr>
+<td><code>contact</code></td>
+<td><a href="#contactmethod">ContactMethod</a></td>
+<td>required</td>
+<td><code>@preferred-contact</code></td>
+<td><code>contact</code></td>
+<td>Preferred way to receive updates.</td>
+</tr>
+<tr>
+<td><code>addresses</code></td>
+<td><a href="#address">Address</a></td>
+<td>optional, list</td>
+<td><code>addresses / address</code></td>
+<td><code>addresses</code></td>
+<td>Mailing addresses in order of preference.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contactmethod">ContactMethod</h2>
+<p>How the person wants to be contacted.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Use</th>
+<th>XML</th>
+<th>JSON</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Email</code></td>
+<td><code>enum</code></td>
+<td>value</td>
+<td><code>Email</code></td>
+<td><code>Email</code></td>
+<td>Send a message to the registered email address.</td>
+</tr>
+<tr>
+<td><code>Post</code></td>
+<td><code>enum</code></td>
+<td>value</td>
+<td><code>Post</code></td>
+<td><code>Post</code></td>
+<td>Send a letter to the first mailing address.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="address">Address</h2>
+<p>A postal destination.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Use</th>
+<th>XML</th>
+<th>JSON</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>street</code></td>
+<td><code>String</code></td>
+<td>required</td>
+<td><code>@street</code></td>
+<td><code>street</code></td>
+<td>Street name and building number.</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td><code>String</code></td>
+<td>required</td>
+<td><code>@city</code></td>
+<td><code>city</code></td>
+<td>Town or city on the mailing label.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mail-delivery-xml">Mail delivery (XML)</h2>
+<pre><code class="language-xml">&lt;person name=&quot;Lea Sørensen&quot; preferred-contact=&quot;Post&quot;&gt;
+  &lt;age&gt;34&lt;/age&gt;
+  &lt;addresses&gt;
+    &lt;address street=&quot;Birkevej 8&quot; city=&quot;Odense&quot; /&gt;
+  &lt;/addresses&gt;
+&lt;/person&gt;
+</code></pre>
+<h2 id="mail-delivery-json">Mail delivery (JSON)</h2>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Lea Sørensen&quot;,
+  &quot;age&quot;: 34,
+  &quot;contact&quot;: &quot;Post&quot;,
+  &quot;addresses&quot;: [
+    {
+      &quot;street&quot;: &quot;Birkevej 8&quot;,
+      &quot;city&quot;: &quot;Odense&quot;
+    }
+  ]
+}
+</code></pre>
+
+</main>
+</body>
+</html>

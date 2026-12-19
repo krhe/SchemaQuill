@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftexversion
+  \usepackage[T1]{fontenc}
+  \newcommand{\sqUnicode}[2]{#2\allowbreak{}}
+\else
+  \usepackage{fontspec}
+  \newcommand{\sqUnicode}[2]{#1}
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\begin{document}\raggedright
+\section*{Person reference}
+\textbf{XML root} \texttt{person}
+\hypertarget{person}{}
+\subsection*{Person}
+Contact details and mailing preferences for one person.
+
+A person may have several addresses. Keep the \textbf{primary address first}. When the contact method is \texttt{Post}, include a mailing address.
+
+In XML, use the \texttt{preferred-contact} attribute. The following fragment shows the address list.
+
+\begingroup\small\ttfamily\raggedright
+\noindent <addresses>\par
+\noindent \ \ <address street="Birkevej 8" city="Odense" />\par
+\noindent </addresses>\par
+\endgroup
+In JSON, use the \texttt{contact} property. A person without a mailing address can use an empty array.
+
+\begingroup\small\ttfamily\raggedright
+\noindent \{ "addresses": [] \}\par
+\endgroup
+
+\subsubsection*{name}
+\texttt{String} required
+\quad xml \texttt{@name}
+\quad json \texttt{name}
+
+Full name, in the person's preferred order.
+
+
+\subsubsection*{age}
+\texttt{Int32} optional, nullable
+\quad xml \texttt{age}
+\quad json \texttt{age}
+
+Age in completed years. Use an explicit null if the age is unknown.
+
+
+\subsubsection*{contact}
+\texttt{ContactMethod} required
+\quad xml \texttt{@preferred-contact}
+\quad json \texttt{contact}
+\quad \hyperlink{contactmethod}{ContactMethod}
+
+Preferred way to receive updates.
+
+
+\subsubsection*{addresses}
+\texttt{Address[]} optional, list
+\quad xml \texttt{addresses / address}
+\quad json \texttt{addresses}
+\quad \hyperlink{address}{Address}
+
+Mailing addresses in order of preference.
+
+
+\hypertarget{contactmethod}{}
+\subsection*{ContactMethod}
+How the person wants to be contacted.
+
+
+\subsubsection*{Email}
+\texttt{enum} value
+\quad xml \texttt{Email}
+\quad json \texttt{Email}
+
+Send a message to the registered email address.
+
+
+\subsubsection*{Post}
+\texttt{enum} value
+\quad xml \texttt{Post}
+\quad json \texttt{Post}
+
+Send a letter to the first mailing address.
+
+
+\hypertarget{address}{}
+\subsection*{Address}
+A postal destination.
+
+
+\subsubsection*{street}
+\texttt{String} required
+\quad xml \texttt{@street}
+\quad json \texttt{street}
+
+Street name and building number.
+
+
+\subsubsection*{city}
+\texttt{String} required
+\quad xml \texttt{@city}
+\quad json \texttt{city}
+
+Town or city on the mailing label.
+
+
+\subsection*{Mail delivery (xml)}
+\begingroup\small\ttfamily\raggedright
+\noindent <person name="Lea Sørensen" preferred-contact="P\allowbreak{}ost">\par
+\noindent \ \ <age>34</age>\par
+\noindent \ \ <addresses>\par
+\noindent \ \ \ \ <address street="Birkevej 8" city="Odense" />\par
+\noindent \ \ </addresses>\par
+\noindent </person>\par
+\endgroup
+\subsection*{Mail delivery (json)}
+\begingroup\small\ttfamily\raggedright
+\noindent \{\par
+\noindent \ \ "name": "Lea Sørensen",\par
+\noindent \ \ "age": 34,\par
+\noindent \ \ "contact": "Post",\par
+\noindent \ \ "addresses": [\par
+\noindent \ \ \ \ \{\par
+\noindent \ \ \ \ \ \ "street": "Birkevej 8",\par
+\noindent \ \ \ \ \ \ "city": "Odense"\par
+\noindent \ \ \ \ \}\par
+\noindent \ \ ]\par
+\noindent \}\par
+\endgroup
+\end{document}
